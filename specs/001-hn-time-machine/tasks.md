@@ -20,10 +20,10 @@
 
 **Purpose**: Bootstrap the Next.js project with all tooling configured.
 
-- [ ] T001 Bootstrap Next.js 14+ project with `create-next-app` — TypeScript strict, Tailwind CSS, ESLint, App Router, `src/` directory, import alias `@/*` at repository root
-- [ ] T002 Install additional runtime dependencies: `date-fns` (date arithmetic) and `dompurify @types/dompurify` (comment HTML sanitisation) via npm
-- [ ] T003 [P] Initialise shadcn/ui with `npx shadcn@latest init` (Default style, Slate base colour, CSS variables enabled) then add components: `button card calendar popover badge separator toast`
-- [ ] T004 [P] Configure Prettier — create `.prettierrc` (semi, singleQuote, trailingComma es5, printWidth 100), install `eslint-config-prettier`, add `"prettier"` to `.eslintrc.json` extends array
+- [x] T001 Bootstrap Next.js 14+ project with `create-next-app` — TypeScript strict, Tailwind CSS, ESLint, App Router, `src/` directory, import alias `@/*` at repository root
+- [x] T002 Install additional runtime dependencies: `date-fns` (date arithmetic) and `dompurify @types/dompurify` (comment HTML sanitisation) via npm
+- [x] T003 [P] Initialise shadcn/ui with `npx shadcn@latest init` (Default style, Slate base colour, CSS variables enabled) then add components: `button card calendar popover badge separator toast`
+- [x] T004 [P] Configure Prettier — create `.prettierrc` (semi, singleQuote, trailingComma es5, printWidth 100), install `eslint-config-prettier`, add `"prettier"` to `.eslintrc.json` extends array
 
 **Checkpoint**: `npm run dev` starts without errors; shadcn/ui components importable; Prettier formats on save.
 
@@ -33,13 +33,13 @@
 
 **Purpose**: Shared types, constants, utilities, and layout shell that every user story depends on. **No user story work can begin until this phase is complete.**
 
-- [ ] T005 Define all shared TypeScript interfaces in `src/types/index.ts` — `Story`, `StoryDetail`, `Comment`, `Bookmark`, `Milestone`, `AlgoliaHit`, `AlgoliaSearchResponse`, `AlgoliaItem`, `StoriesResponse`, `ItemResponse`, `ApiError` as specified in `specs/001-hn-time-machine/data-model.md` and `specs/001-hn-time-machine/contracts/api-routes.md`
-- [ ] T006 [P] Create milestones constants in `src/constants/milestones.ts` — export `MILESTONES: Milestone[]` array with all 14 notable tech dates from `specs/001-hn-time-machine/research.md` (id, label, date YYYY-MM-DD, description)
-- [ ] T007 [P] Implement date utility helpers in `src/lib/date-utils.ts` — `dateToEpochRange(date: string): { start: number; end: number }`, `getRandomDate(): string` (random YYYY-MM-DD between 2007-01-01 and today), `formatDisplayDate(date: string): string` (human-readable), `isDateInRange(date: string): boolean`
-- [ ] T008 Implement server-side HN Algolia fetch helpers in `src/lib/hn-api.ts` — `fetchStoriesByDate(date: string): Promise<Story[]>` (calls Algolia `/v1/search_by_date` with epoch range, `tags=story`, `hitsPerPage=30`, sorts by points DESC, maps `AlgoliaHit` → `Story` including domain extraction) and `fetchItem(id: string): Promise<StoryDetail>` (calls Algolia `/v1/items/{id}`, maps `AlgoliaItem` → `StoryDetail` with recursive `Comment` tree); use `process.env.ALGOLIA_HN_BASE_URL ?? 'https://hn.algolia.com/api/v1'`
-- [ ] T009 Create root layout in `src/app/layout.tsx` — HTML shell with `<html lang="en">`, Tailwind font classes, global `<body>` wrapper, Next.js metadata export (`title: 'ViberNews Time Machine'`, description); import `globals.css`; responsive flex layout that accommodates a sidebar at ≥768px
-- [ ] T010 [P] Create reusable `ErrorMessage` component in `src/components/ErrorMessage.tsx` — accepts `message: string`, `onRetry?: () => void`; renders styled error card with optional Retry button using shadcn/ui `Button`
-- [ ] T011 [P] Create `RankingDisclaimer` component in `src/components/RankingDisclaimer.tsx` — renders non-intrusive info banner: "Stories are ranked by current point values, not historical rankings." using shadcn/ui `Badge` or styled `div`
+- [x] T005 Define all shared TypeScript interfaces in `src/types/index.ts` — `Story`, `StoryDetail`, `Comment`, `Bookmark`, `Milestone`, `AlgoliaHit`, `AlgoliaSearchResponse`, `AlgoliaItem`, `StoriesResponse`, `ItemResponse`, `ApiError` as specified in `specs/001-hn-time-machine/data-model.md` and `specs/001-hn-time-machine/contracts/api-routes.md`
+- [x] T006 [P] Create milestones constants in `src/constants/milestones.ts` — export `MILESTONES: Milestone[]` array with all 14 notable tech dates from `specs/001-hn-time-machine/research.md` (id, label, date YYYY-MM-DD, description)
+- [x] T007 [P] Implement date utility helpers in `src/lib/date-utils.ts` — `dateToEpochRange(date: string): { start: number; end: number }`, `getRandomDate(): string` (random YYYY-MM-DD between 2007-01-01 and today), `formatDisplayDate(date: string): string` (human-readable), `isDateInRange(date: string): boolean`
+- [x] T008 Implement server-side HN Algolia fetch helpers in `src/lib/hn-api.ts` — `fetchStoriesByDate(date: string): Promise<Story[]>` (calls Algolia `/v1/search_by_date` with epoch range, `tags=story`, `hitsPerPage=30`, sorts by points DESC, maps `AlgoliaHit` → `Story` including domain extraction) and `fetchItem(id: string): Promise<StoryDetail>` (calls Algolia `/v1/items/{id}`, maps `AlgoliaItem` → `StoryDetail` with recursive `Comment` tree); use `process.env.ALGOLIA_HN_BASE_URL ?? 'https://hn.algolia.com/api/v1'`
+- [x] T009 Create root layout in `src/app/layout.tsx` — HTML shell with `<html lang="en">`, Tailwind font classes, global `<body>` wrapper, Next.js metadata export (`title: 'ViberNews Time Machine'`, description); import `globals.css`; responsive flex layout that accommodates a sidebar at ≥768px
+- [x] T010 [P] Create reusable `ErrorMessage` component in `src/components/ErrorMessage.tsx` — accepts `message: string`, `onRetry?: () => void`; renders styled error card with optional Retry button using shadcn/ui `Button`
+- [x] T011 [P] Create `RankingDisclaimer` component in `src/components/RankingDisclaimer.tsx` — renders non-intrusive info banner: "Stories are ranked by current point values, not historical rankings." using shadcn/ui `Badge` or styled `div`
 
 **Checkpoint**: `npx tsc --noEmit` passes with zero errors; all imports resolve.
 
@@ -53,12 +53,12 @@
 
 ### Implementation
 
-- [ ] T012 [US1] Implement `GET /api/stories` route in `src/app/api/stories/route.ts` — parse `?date=YYYY-MM-DD`, validate format and range (2007-01-01 to today, return 400 on violation), call `fetchStoriesByDate` from `src/lib/hn-api.ts`, return `StoriesResponse` JSON; on Algolia failure return 502 `{ "error": "..." }` as specified in `specs/001-hn-time-machine/contracts/api-routes.md`
-- [ ] T013 [P] [US1] Create `StoryCard` component in `src/components/StoryCard.tsx` — accepts `story: Story`; renders shadcn/ui `Card` showing: title (link to external URL, opens in new tab), domain badge, points, author, formatted time (relative via date-fns `formatDistanceToNow`), comment count; handles `url === null` gracefully (no link)
-- [ ] T014 [P] [US1] Create `StoryCardSkeleton` component in `src/components/StoryCardSkeleton.tsx` — mirrors `StoryCard` layout using Tailwind `animate-pulse` and `bg-muted` rounded blocks; no additional libraries
-- [ ] T015 [US1] Create `StoryList` component in `src/components/StoryList.tsx` — accepts `stories: Story[] | null`, `isLoading: boolean`, `error: string | null`, `onRetry: () => void`; renders 30× `StoryCardSkeleton` while loading; renders `ErrorMessage` with retry on error; renders "No stories found for this date yet. Try an earlier date." when `stories` is empty array; renders numbered list of `StoryCard` items when data present
-- [ ] T016 [US1] Create `DateNavigator` component in `src/components/DateNavigator.tsx` — renders shadcn/ui `Popover` + `Calendar` date picker constrained to 2007-01-01 – today (`disabled` prop); displays selected date in trigger button; calls `onDateChange: (date: string) => void` callback on selection; placeholder "Select a date" when no date selected (Random Day button and milestone presets are stubs to be filled in Phase 4)
-- [ ] T017 [US1] Build home page in `src/app/page.tsx` — client component; state: `selectedDate`, `stories`, `isLoading`, `error`; `useEffect` on `selectedDate` calls `fetch('/api/stories?date=...')` and updates state; renders `DateNavigator`, `RankingDisclaimer`, `StoryList` with loading/error/data states; responsive two-column layout (content area + sidebar placeholder)
+- [x] T012 [US1] Implement `GET /api/stories` route in `src/app/api/stories/route.ts` — parse `?date=YYYY-MM-DD`, validate format and range (2007-01-01 to today, return 400 on violation), call `fetchStoriesByDate` from `src/lib/hn-api.ts`, return `StoriesResponse` JSON; on Algolia failure return 502 `{ "error": "..." }` as specified in `specs/001-hn-time-machine/contracts/api-routes.md`
+- [x] T013 [P] [US1] Create `StoryCard` component in `src/components/StoryCard.tsx` — accepts `story: Story`; renders shadcn/ui `Card` showing: title (link to external URL, opens in new tab), domain badge, points, author, formatted time (relative via date-fns `formatDistanceToNow`), comment count; handles `url === null` gracefully (no link)
+- [x] T014 [P] [US1] Create `StoryCardSkeleton` component in `src/components/StoryCardSkeleton.tsx` — mirrors `StoryCard` layout using Tailwind `animate-pulse` and `bg-muted` rounded blocks; no additional libraries
+- [x] T015 [US1] Create `StoryList` component in `src/components/StoryList.tsx` — accepts `stories: Story[] | null`, `isLoading: boolean`, `error: string | null`, `onRetry: () => void`; renders 30× `StoryCardSkeleton` while loading; renders `ErrorMessage` with retry on error; renders "No stories found for this date yet. Try an earlier date." when `stories` is empty array; renders numbered list of `StoryCard` items when data present
+- [x] T016 [US1] Create `DateNavigator` component in `src/components/DateNavigator.tsx` — renders shadcn/ui `Popover` + `Calendar` date picker constrained to 2007-01-01 – today (`disabled` prop); displays selected date in trigger button; calls `onDateChange: (date: string) => void` callback on selection; placeholder "Select a date" when no date selected (Random Day button and milestone presets are stubs to be filled in Phase 4)
+- [x] T017 [US1] Build home page in `src/app/page.tsx` — client component; state: `selectedDate`, `stories`, `isLoading`, `error`; `useEffect` on `selectedDate` calls `fetch('/api/stories?date=...')` and updates state; renders `DateNavigator`, `RankingDisclaimer`, `StoryList` with loading/error/data states; responsive two-column layout (content area + sidebar placeholder)
 
 **Checkpoint**: User Story 1 fully functional. `npm run build` succeeds. Date picker → stories load → skeleton → populated cards. Error state visible when offline.
 
@@ -72,7 +72,7 @@
 
 ### Implementation
 
-- [ ] T018 [US2] Extend `DateNavigator` in `src/components/DateNavigator.tsx` — add `onRandomDay: () => void` prop wired to `getRandomDate()` from `src/lib/date-utils.ts` and a "Random Day" `Button`; add `milestones: Milestone[]` prop and render a scrollable row of milestone preset `Button` components (each calls `onDateChange` with the milestone date); update `src/app/page.tsx` to pass `milestones={MILESTONES}` from `src/constants/milestones.ts` and implement `handleRandomDay` using `getRandomDate()`
+- [x] T018 [US2] Extend `DateNavigator` in `src/components/DateNavigator.tsx` — add `onRandomDay: () => void` prop wired to `getRandomDate()` from `src/lib/date-utils.ts` and a "Random Day" `Button`; add `milestones: Milestone[]` prop and render a scrollable row of milestone preset `Button` components (each calls `onDateChange` with the milestone date); update `src/app/page.tsx` to pass `milestones={MILESTONES}` from `src/constants/milestones.ts` and implement `handleRandomDay` using `getRandomDate()`
 
 **Checkpoint**: User Stories 1 and 2 both work. All milestone buttons navigate correctly. Random Day always loads a valid date with stories.
 
@@ -86,12 +86,12 @@
 
 ### Implementation
 
-- [ ] T019 [US3] Implement `GET /api/items/[id]` route in `src/app/api/items/[id]/route.ts` — validate `id` is a positive integer (400 on failure), call `fetchItem` from `src/lib/hn-api.ts`, return `ItemResponse` JSON; return 404 if Algolia returns no item; return 502 on fetch failure; as specified in `specs/001-hn-time-machine/contracts/api-routes.md`
-- [ ] T020 [P] [US3] Create `CommentNode` component in `src/components/CommentNode.tsx` — accepts `comment: Comment`, `depth: number`; renders author, relative time, sanitised HTML `text` via `dangerouslySetInnerHTML` (use DOMPurify for sanitisation); shows "[deleted]" for null author/text; recursively renders `comment.children` as `CommentNode` with `depth + 1`; applies `paddingLeft` proportional to depth (capped at 8 levels, `depth >= 8` renders flat); uses Tailwind border-left for visual threading
-- [ ] T021 [P] [US3] Create `CommentSkeleton` component in `src/components/CommentSkeleton.tsx` — renders 5 stacked skeleton blocks with varying widths and indentation levels using Tailwind `animate-pulse`
-- [ ] T022 [US3] Create `CommentThread` component in `src/components/CommentThread.tsx` — accepts `comments: Comment[] | null`, `isLoading: boolean`, `error: string | null`, `onRetry: () => void`; renders `CommentSkeleton` while loading; renders `ErrorMessage` with retry on error; renders "No comments yet." when `comments` is an empty array; renders top-level `CommentNode` list when data present
-- [ ] T023 [US3] Create story detail page in `src/app/story/[id]/page.tsx` — client component; receives `id` from params and `date` from search params (`?date=YYYY-MM-DD`); `useEffect` on mount calls `fetch('/api/items/'+id)` and updates state; renders story header (title, external link, author, points, formatted date), `CommentThread` with loading/error/data states; Back button navigates to `/?date=...` using `useRouter` to preserve date context
-- [ ] T024 [US3] Add story click navigation in `src/components/StoryCard.tsx` — wrap title in `Next.js <Link>` pointing to `/story/{id}?date={selectedDate}`; pass `selectedDate` prop from `StoryList` → `StoryCard`; update `StoryList` component to accept and thread `selectedDate: string` prop
+- [x] T019 [US3] Implement `GET /api/items/[id]` route in `src/app/api/items/[id]/route.ts` — validate `id` is a positive integer (400 on failure), call `fetchItem` from `src/lib/hn-api.ts`, return `ItemResponse` JSON; return 404 if Algolia returns no item; return 502 on fetch failure; as specified in `specs/001-hn-time-machine/contracts/api-routes.md`
+- [x] T020 [P] [US3] Create `CommentNode` component in `src/components/CommentNode.tsx` — accepts `comment: Comment`, `depth: number`; renders author, relative time, sanitised HTML `text` via `dangerouslySetInnerHTML` (use DOMPurify for sanitisation); shows "[deleted]" for null author/text; recursively renders `comment.children` as `CommentNode` with `depth + 1`; applies `paddingLeft` proportional to depth (capped at 8 levels, `depth >= 8` renders flat); uses Tailwind border-left for visual threading
+- [x] T021 [P] [US3] Create `CommentSkeleton` component in `src/components/CommentSkeleton.tsx` — renders 5 stacked skeleton blocks with varying widths and indentation levels using Tailwind `animate-pulse`
+- [x] T022 [US3] Create `CommentThread` component in `src/components/CommentThread.tsx` — accepts `comments: Comment[] | null`, `isLoading: boolean`, `error: string | null`, `onRetry: () => void`; renders `CommentSkeleton` while loading; renders `ErrorMessage` with retry on error; renders "No comments yet." when `comments` is an empty array; renders top-level `CommentNode` list when data present
+- [x] T023 [US3] Create story detail page in `src/app/story/[id]/page.tsx` — client component; receives `id` from params and `date` from search params (`?date=YYYY-MM-DD`); `useEffect` on mount calls `fetch('/api/items/'+id)` and updates state; renders story header (title, external link, author, points, formatted date), `CommentThread` with loading/error/data states; Back button navigates to `/?date=...` using `useRouter` to preserve date context
+- [x] T024 [US3] Add story click navigation in `src/components/StoryCard.tsx` — wrap title in `Next.js <Link>` pointing to `/story/{id}?date={selectedDate}`; pass `selectedDate` prop from `StoryList` → `StoryCard`; update `StoryList` component to accept and thread `selectedDate: string` prop
 
 **Checkpoint**: User Stories 1, 2, and 3 all work. Click story → comment thread loads with indentation. Back returns to correct date.
 
@@ -105,9 +105,9 @@
 
 ### Implementation
 
-- [ ] T025 [US4] Implement `useBookmarks` hook in `src/hooks/useBookmarks.ts` — on mount reads `hn-time-machine-bookmarks` from localStorage and parses `Bookmark[]` (graceful try/catch; degrade to empty array on failure); exposes `bookmarks: Bookmark[]`, `isBookmarked(date: string): boolean`, `addBookmark(date: string): void` (no-op if already bookmarked; try/catch localStorage write with console.warn on failure), `removeBookmark(date: string): void`; all mutations write-through to localStorage and update state
-- [ ] T026 [US4] Create `BookmarkSidebar` component in `src/components/BookmarkSidebar.tsx` — accepts `bookmarks: Bookmark[]`, `onSelectDate: (date: string) => void`, `onRemove: (date: string) => void`; renders shadcn/ui `Card` list of bookmarked dates each with formatted date label and a remove `Button`; shows "No bookmarks saved yet." empty state; collapses to off-canvas or hidden on screens < 768px
-- [ ] T027 [US4] Integrate bookmarks into home page in `src/app/page.tsx` — initialise `useBookmarks` hook; add bookmark toggle button (star icon) to story list header area that calls `addBookmark`/`removeBookmark` for the currently selected date; render `BookmarkSidebar` in the sidebar column with `onSelectDate` wired to `setSelectedDate`; show visual feedback (toast via shadcn/ui `useToast`) when localStorage write fails
+- [x] T025 [US4] Implement `useBookmarks` hook in `src/hooks/useBookmarks.ts` — on mount reads `hn-time-machine-bookmarks` from localStorage and parses `Bookmark[]` (graceful try/catch; degrade to empty array on failure); exposes `bookmarks: Bookmark[]`, `isBookmarked(date: string): boolean`, `addBookmark(date: string): void` (no-op if already bookmarked; try/catch localStorage write with console.warn on failure), `removeBookmark(date: string): void`; all mutations write-through to localStorage and update state
+- [x] T026 [US4] Create `BookmarkSidebar` component in `src/components/BookmarkSidebar.tsx` — accepts `bookmarks: Bookmark[]`, `onSelectDate: (date: string) => void`, `onRemove: (date: string) => void`; renders shadcn/ui `Card` list of bookmarked dates each with formatted date label and a remove `Button`; shows "No bookmarks saved yet." empty state; collapses to off-canvas or hidden on screens < 768px
+- [x] T027 [US4] Integrate bookmarks into home page in `src/app/page.tsx` — initialise `useBookmarks` hook; add bookmark toggle button (star icon) to story list header area that calls `addBookmark`/`removeBookmark` for the currently selected date; render `BookmarkSidebar` in the sidebar column with `onSelectDate` wired to `setSelectedDate`; show visual feedback (toast via shadcn/ui `useToast`) when localStorage write fails
 
 **Checkpoint**: All four user stories functional. Bookmarks persist across page refresh. Full app usable on mobile (320px) and desktop (1920px).
 
@@ -117,10 +117,10 @@
 
 **Purpose**: Finalise responsive behaviour, error boundaries, and build verification.
 
-- [ ] T028 [P] Add Next.js App Router error boundaries — create `src/app/error.tsx` (global error boundary) and `src/app/story/[id]/error.tsx` (story detail error boundary); each renders a friendly "Something went wrong" message with a Reset button
-- [ ] T029 [P] Responsive layout audit — verify `src/app/page.tsx` layout works from 320px to 1920px: sidebar hides on mobile, milestone buttons wrap cleanly, story cards readable on small screens; fix any horizontal overflow issues with Tailwind responsive classes
-- [ ] T030 Add `<head>` meta for Open Graph and mobile viewport in `src/app/layout.tsx` — `og:title`, `og:description`, `theme-color`; verify favicon present
-- [ ] T031 Run `npm run build` and `npx tsc --noEmit` — resolve all TypeScript errors and Next.js build warnings; verify no `any` types in strict mode; confirm `npm run lint` exits cleanly
+- [x] T028 [P] Add Next.js App Router error boundaries — create `src/app/error.tsx` (global error boundary) and `src/app/story/[id]/error.tsx` (story detail error boundary); each renders a friendly "Something went wrong" message with a Reset button
+- [x] T029 [P] Responsive layout audit — verify `src/app/page.tsx` layout works from 320px to 1920px: sidebar hides on mobile, milestone buttons wrap cleanly, story cards readable on small screens; fix any horizontal overflow issues with Tailwind responsive classes
+- [x] T030 Add `<head>` meta for Open Graph and mobile viewport in `src/app/layout.tsx` — `og:title`, `og:description`, `theme-color`; verify favicon present
+- [x] T031 Run `npm run build` and `npx tsc --noEmit` — resolve all TypeScript errors and Next.js build warnings; verify no `any` types in strict mode; confirm `npm run lint` exits cleanly
 
 **Checkpoint**: `npm run build` succeeds with zero errors. App fully responsive. Error boundaries catch unexpected failures gracefully.
 

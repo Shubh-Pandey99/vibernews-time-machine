@@ -125,12 +125,19 @@ A user discovers a particularly interesting date and wants to save it for quick 
 - **SC-007**: The application is fully usable on screens from 320px to 1920px width without horizontal scrolling.
 - **SC-008**: Users can navigate from date selection to story detail view and back without losing their date context.
 
+## Clarifications
+
+### Session 2026-04-17
+
+- Q: What frontend framework/tech stack will be used? → A: Next.js (App Router) + React + TypeScript + Tailwind CSS + shadcn/ui, with DOMPurify for comment HTML sanitization (confirmed from existing project setup).
+
 ## Assumptions
 
 - Users have modern evergreen browsers (Chrome, Firefox, Safari, Edge) with JavaScript enabled.
 - The Hacker News API (Algolia HN Search API) is publicly available and does not require authentication for date-based story queries.
 - Users have a stable internet connection for fetching stories and comments (no offline mode in v1).
-- The application is a static website with no server-side component — all logic runs in the browser.
+- The application is built with Next.js (App Router) + React + TypeScript + Tailwind CSS + shadcn/ui components. It is deployed as a statically exported site (no server-side runtime in v1); all data fetching runs client-side in the browser.
+- HN comment HTML content is sanitized using DOMPurify before rendering to prevent XSS.
 - "Top 30 stories" are determined by sorting stories posted on the selected date by their current point values in descending order.
 - The date range starts from January 1, 2007 (approximate launch of Hacker News) through the current date.
 - localStorage is available in the user's browser; if it is not, bookmarking degrades gracefully but browsing remains functional.
