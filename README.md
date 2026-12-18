@@ -83,5 +83,5 @@ sudo apt-get install jq
 
 <div align="center">
   Made with ❤️ by <b>Shubh Pandey</b><br/>
-  <a href="https://github.com/Shubh-Pandey99">GitHub</a>
+  <a href="https://linkedin.com/in/shubhpandey9">LinkedIn</a> • <a href="https://github.com/Shubh-Pandey99">GitHub</a>
 </div>
